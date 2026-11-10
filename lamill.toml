@@ -15,6 +15,9 @@ custom_domains = [
 indexnow_key = "23a48f93029a3a30ba64cb3ffa3f4813"
 indexnow_enabled = true
 
+[analytics]
+ga4_id = "G-GB1FN8C8KH"
+
 [stack]
 framework = "vite-react"
 
