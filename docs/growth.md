@@ -120,10 +120,10 @@ https://search.google.com/search-console directly.
   and no page had a canonical. GSC queries (all time): 8 impressions on
   "ipl net run rate calculator" / "ipl nrr calculator" at position ~63, all
   landing on `/`.
-- **Action:** `wrangler.jsonc` `assets.html_handling: "drop-trailing-slash"`
-  so prerendered `dist/<route>/index.html` serves 200 at `/<route>`;
-  prerender now writes `<link rel="canonical">` matching the sitemap URL.
-  After deploy: resubmit the sitemap, request indexing for `/ipl/nrr` and
-  `/ipl/table`.
+- **Action:** sitemap, canonicals and all internal links switched to the
+  trailing-slash URLs Cloudflare Pages actually serves 200 on
+  (`/ipl/table/`); prerender writes `<link rel="canonical">`. First tried
+  `html_handling: "drop-trailing-slash"` — Pages ignores it. After deploy:
+  resubmit the sitemap, request indexing for `/ipl/nrr/` and `/ipl/table/`.
 - **Result:** TBD — review 2027-01-04
 - **Learning:** TBD

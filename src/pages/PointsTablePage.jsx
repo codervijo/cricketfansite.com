@@ -88,10 +88,10 @@ export default function PointsTablePage() {
         flexWrap="wrap"
         useFlexGap
       >
-        <Button component={RouterLink} to={`${t.basePath}/calculators`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/calculators/`} variant="outlined">
           Open Qualify Calc
         </Button>
-        <Button component={RouterLink} to={`${t.basePath}/nrr`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/nrr/`} variant="outlined">
           Open NRR Calc
         </Button>
       </Stack>

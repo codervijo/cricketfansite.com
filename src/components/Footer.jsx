@@ -7,15 +7,15 @@ export default function Footer() {
       <Container maxWidth="lg">
         <Typography variant="body2" color="text.secondary" align="center">
           © {new Date().getFullYear()} CricketFanSite ·{' '}
-          <Link component={RouterLink} to="/ipl/table" underline="hover">
+          <Link component={RouterLink} to="/ipl/table/" underline="hover">
             Table
           </Link>{' '}
           ·{' '}
-          <Link component={RouterLink} to="/ipl/calculators" underline="hover">
+          <Link component={RouterLink} to="/ipl/calculators/" underline="hover">
             Qualify
           </Link>{' '}
           ·{' '}
-          <Link component={RouterLink} to="/ipl/nrr" underline="hover">
+          <Link component={RouterLink} to="/ipl/nrr/" underline="hover">
             NRR
           </Link>
         </Typography>

@@ -39,7 +39,7 @@ work starts at `.B`. Status: ✅ shipped · 🟡 partial · ⬜ not started.
 | v3.E | ✅ | Tournament-agnostic utils and components (format passed in) |
 | v3.F | ✅ | `wrangler.jsonc` shipped (2026-09-16); soft-404 fixed — `not_found_handling: "404-page"` + `dist/404.html` from `scripts/prerender.mjs` |
 | v3.G | ✅ | Playoff results on `/ipl/table` (Q1 / Eliminator / Q2 / Final, winner, margin, Champions line) from the season file's `playoffs` block; team pages show derived playoff outcome; "Last updated" on table and team pages; margins, dates and venues filled from search (2026-09-16) — still unverified, see `## Needs operator verification` |
-| v3.H | ✅ | Trailing-slash canonicalisation (2026-12-07, `dd77d46`) — `html_handling: "drop-trailing-slash"`; prerender emits `<link rel="canonical">` matching the sitemap URL. Live response still to be confirmed after deploy |
+| v3.H | ✅ | Trailing-slash canonicalisation (2026-12-07) — Cloudflare Pages serves `dist/<route>/index.html` at `/<route>/` and 308-redirects `/<route>`; it ignores `wrangler.jsonc` `html_handling` (a Workers setting, tried in `dd77d46`, no effect). So sitemap, `<link rel="canonical">` and every internal link now use the trailing-slash form, from `scripts/routes.mjs` |
 | v3.I | ⬜ | Delete `src/data/matches.json` — 8 fabricated matches, imported by nothing, contradicts the real season data |
 | v3.J | ⬜ | Off-season content, once the shape is decided |
 

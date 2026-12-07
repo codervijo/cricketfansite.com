@@ -35,13 +35,13 @@ export default function IPLHubPage() {
         useFlexGap
         sx={{ mb: 3 }}
       >
-        <Button variant="contained" component={RouterLink} to={`${t.basePath}/table`}>
+        <Button variant="contained" component={RouterLink} to={`${t.basePath}/table/`}>
           {done ? 'Final Table' : 'Points Table'}
         </Button>
-        <Button variant="contained" component={RouterLink} to={`${t.basePath}/calculators`}>
+        <Button variant="contained" component={RouterLink} to={`${t.basePath}/calculators/`}>
           Qualify Calc
         </Button>
-        <Button variant="contained" component={RouterLink} to={`${t.basePath}/nrr`}>
+        <Button variant="contained" component={RouterLink} to={`${t.basePath}/nrr/`}>
           NRR Calc
         </Button>
       </Stack>
@@ -54,7 +54,7 @@ export default function IPLHubPage() {
             key={team.id}
             variant="outlined"
             component={RouterLink}
-            to={`${t.basePath}/qualify/${team.id}`}
+            to={`${t.basePath}/qualify/${team.id}/`}
           >
             {team.short}
           </Button>

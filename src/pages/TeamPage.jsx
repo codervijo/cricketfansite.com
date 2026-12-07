@@ -26,7 +26,7 @@ import {
 export default function TeamPage() {
   const { team } = useParams();
   const info = t.teams.find((x) => x.id === team);
-  if (!info) return <Navigate to={`${t.basePath}/table`} replace />;
+  if (!info) return <Navigate to={`${t.basePath}/table/`} replace />;
 
   const done = isComplete(s);
   const label = seasonLabel(t, s);
@@ -90,7 +90,7 @@ export default function TeamPage() {
           {info.short}. Per-team scenarios return when {next} starts — the{' '}
           <Button
             component={RouterLink}
-            to={`${t.basePath}/calculators`}
+            to={`${t.basePath}/calculators/`}
             size="small"
             sx={{ p: 0, minWidth: 0, verticalAlign: 'baseline' }}
           >
@@ -110,13 +110,13 @@ export default function TeamPage() {
       )}
 
       <Stack direction="row" spacing={1} sx={{ mt: 3 }} flexWrap="wrap" useFlexGap>
-        <Button component={RouterLink} to={`${t.basePath}/table`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/table/`} variant="outlined">
           {done ? `${label} Final Table` : 'Back to Points Table'}
         </Button>
-        <Button component={RouterLink} to={`${t.basePath}/nrr`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/nrr/`} variant="outlined">
           NRR Calculator
         </Button>
-        <Button component={RouterLink} to={`${t.basePath}/calculators`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/calculators/`} variant="outlined">
           Qualification Calculator
         </Button>
       </Stack>

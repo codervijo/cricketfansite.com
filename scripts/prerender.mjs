@@ -58,7 +58,7 @@ for (const r of routes) {
   }
 
   // Canonical = the exact URL the sitemap lists and the server answers 200 on
-  // (no trailing slash, see wrangler.jsonc html_handling).
+  // (trailing slash — see routes.mjs).
   page = page.replace(
     '</head>',
     `  <link rel="canonical" href="${esc(SITE + r.path)}" />\n  </head>`,

@@ -9,7 +9,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'Playoff Qualification Calculator',
-  url: 'https://cricketfansite.com/ipl/calculators',
+  url: 'https://cricketfansite.com/ipl/calculators/',
   applicationCategory: 'SportsApplication',
   operatingSystem: 'Any (web browser)',
   browserRequirements: 'Requires JavaScript',
@@ -37,7 +37,7 @@ export default function CalculatorsPage() {
             a win. Defaults match the {t.short} league stage ({t.format.matchesPerTeam}{' '}
             matches, top {t.format.playoffSpots} advance); change them for any other
             competition. For the {seasonLabel(t, s)} outcome, see the{' '}
-            <Link component={RouterLink} to={`${t.basePath}/table`} underline="hover">
+            <Link component={RouterLink} to={`${t.basePath}/table/`} underline="hover">
               final points table
             </Link>
             .
@@ -45,7 +45,7 @@ export default function CalculatorsPage() {
         ) : (
           <>
             Generic version — for a specific team, see the{' '}
-            <Link component={RouterLink} to={`${t.basePath}/table`} underline="hover">
+            <Link component={RouterLink} to={`${t.basePath}/table/`} underline="hover">
               points table
             </Link>{' '}
             and click a team.
@@ -56,10 +56,10 @@ export default function CalculatorsPage() {
         <QualificationCalculator format={t.format} />
       </Box>
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        <Button component={RouterLink} to={`${t.basePath}/table`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/table/`} variant="outlined">
           {done ? 'View Final Table' : 'View Points Table'}
         </Button>
-        <Button component={RouterLink} to={`${t.basePath}/nrr`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/nrr/`} variant="outlined">
           NRR Calculator
         </Button>
       </Stack>

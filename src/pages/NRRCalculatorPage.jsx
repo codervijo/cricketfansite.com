@@ -36,7 +36,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Net Run Rate Calculator',
-    url: 'https://cricketfansite.com/ipl/nrr',
+    url: 'https://cricketfansite.com/ipl/nrr/',
     applicationCategory: 'SportsApplication',
     operatingSystem: 'Any (web browser)',
     browserRequirements: 'Requires JavaScript',
@@ -178,10 +178,10 @@ export default function NRRCalculatorPage() {
       </Stack>
 
       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-        <Button component={RouterLink} to={`${t.basePath}/table`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/table/`} variant="outlined">
           Points Table
         </Button>
-        <Button component={RouterLink} to={`${t.basePath}/calculators`} variant="outlined">
+        <Button component={RouterLink} to={`${t.basePath}/calculators/`} variant="outlined">
           Qualification Calculator
         </Button>
       </Stack>

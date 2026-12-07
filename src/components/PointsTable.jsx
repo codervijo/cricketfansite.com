@@ -61,7 +61,7 @@ export default function PointsTable({
                   <Box sx={{ width: 6, height: 24, bgcolor: t.color, borderRadius: 0.5 }} />
                   <Link
                     component={RouterLink}
-                    to={`${basePath}/qualify/${t.id}`}
+                    to={`${basePath}/qualify/${t.id}/`}
                     underline="hover"
                   >
                     {t.name}

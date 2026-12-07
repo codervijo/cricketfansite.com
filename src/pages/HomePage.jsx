@@ -17,9 +17,9 @@ import { activeTournament as t, activeSeason as s } from '../config/tournaments.
 import { isComplete, hasResults, standingsRows, seasonLabel, nextSeasonLabel } from '../utils/season.js';
 
 const tiles = [
-  { to: '/ipl/calculators', title: 'Qualification Calculator', desc: 'Wins required to make the playoffs.' },
-  { to: '/ipl/nrr', title: 'NRR Calculator', desc: 'Compute net run rate from scorecard inputs.' },
-  { to: '/ipl', title: 'IPL Hub', desc: 'All IPL tools in one place.' },
+  { to: '/ipl/calculators/', title: 'Qualification Calculator', desc: 'Wins required to make the playoffs.' },
+  { to: '/ipl/nrr/', title: 'NRR Calculator', desc: 'Compute net run rate from scorecard inputs.' },
+  { to: '/ipl/', title: 'IPL Hub', desc: 'All IPL tools in one place.' },
 ];
 
 const SUBHEAD = { fontSize: '1.35rem', fontWeight: 600, mb: 0.5 };
@@ -28,7 +28,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'CricketFanSite',
-  url: 'https://cricketfansite.com',
+  url: 'https://cricketfansite.com/',
   description:
     'Free cricket tools: points tables, a playoff qualification calculator and a net run rate calculator.',
 };
@@ -87,7 +87,7 @@ export default function HomePage() {
         <ResultsPending label={label} complete={done} />
       )}
       <Box sx={{ mt: 1.5, mb: 5 }}>
-        <Button component={RouterLink} to={`${t.basePath}/table`} size="small">
+        <Button component={RouterLink} to={`${t.basePath}/table/`} size="small">
           {done ? 'Full final table' : 'Full points table'} &amp; NRR →
         </Button>
       </Box>
@@ -106,7 +106,7 @@ export default function HomePage() {
           <Button
             key={team.id}
             component={RouterLink}
-            to={`${t.basePath}/qualify/${team.id}`}
+            to={`${t.basePath}/qualify/${team.id}/`}
             variant="outlined"
             size="small"
             title={done ? `${team.name} — ${label}` : `Can ${team.name} qualify?`}

@@ -36,17 +36,20 @@ const live = season.status === 'live';
 const tableFreq = live ? 'daily' : 'monthly';
 const teamFreq = live ? 'daily' : 'monthly';
 
+// Every path ends in '/': Cloudflare Pages serves dist/<route>/index.html at
+// /<route>/ and 308-redirects /<route> there, so the sitemap, canonical and
+// internal links must all use the trailing-slash form.
 const staticRoutes = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
-  { path: basePath, priority: '0.9', changefreq: 'weekly' },
-  { path: `${basePath}/table`, priority: '0.9', changefreq: tableFreq, standings: true },
-  { path: `${basePath}/calculators`, priority: '0.8', changefreq: 'monthly' },
+  { path: `${basePath}/`, priority: '0.9', changefreq: 'weekly' },
+  { path: `${basePath}/table/`, priority: '0.9', changefreq: tableFreq, standings: true },
+  { path: `${basePath}/calculators/`, priority: '0.8', changefreq: 'monthly' },
   // Main calculator page — evergreen and the strongest non-seasonal target.
-  { path: `${basePath}/nrr`, priority: '0.9', changefreq: 'monthly' },
+  { path: `${basePath}/nrr/`, priority: '0.9', changefreq: 'monthly' },
 ];
 
 const teamRoutes = teams.map((t) => ({
-  path: `${basePath}/qualify/${t.id}`,
+  path: `${basePath}/qualify/${t.id}/`,
   priority: '0.7',
   changefreq: teamFreq,
   standings: true,
