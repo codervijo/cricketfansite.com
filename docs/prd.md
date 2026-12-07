@@ -110,7 +110,7 @@ v4.A decisions (locked 2026-12-07):
   (default 20, editable for ODI / custom); base-six overs notation via the
   existing `oversToDecimal`.
 
-### v5 — Past-season tables ⬜
+### v5 — Past-season tables 🟡
 
 One page per completed IPL season (2008–2025) with its final points table,
 playoff results and champion. Added 2026-12-07.
@@ -125,29 +125,48 @@ pages, these pages never go stale.
 
 | # | Status | Feature |
 |---|---|---|
-| v5.A | ⬜ | Kickoff / decisions lock — see the decisions list below |
-| v5.B | ⬜ | Per-season data files `src/data/ipl/season-<year>.json`, every section sourced and cited, rendered only when `verified` |
-| v5.C | ⬜ | Season page component reusing `PointsTable` and playoff results; `routes.mjs` generates one route per verified season file so sitemap and prerender pick them up |
-| v5.D | ⬜ | Seasons hub page + internal links from `/ipl` and `/ipl/table`; per-season `<title>`, meta description, single `<h1>` |
+| v5.A | ✅ | Kickoff / decisions lock (2026-12-07) — decisions below |
+| v5.B | ⬜ | Season data files for the test batch — `src/data/ipl/season-2016.json`, `season-2008.json`, `season-2011.json` — each carrying its own `format`, sourced to the two-source rule, rendered only when `verified` |
+| v5.C | ⬜ | Season page at `/ipl/<year>/points-table/` (table, playoffs via the existing label-driven component, champion, format line, prev/next links); `routes.mjs` generates one route per verified completed season other than the current one |
+| v5.D | ⬜ | Seasons hub `/ipl/seasons/` (champion + runner-up per season) linked from `/ipl/`, `/ipl/table/` and the footer; per-season `<title>`, meta description, single `<h1>` |
+| v5.E | ⬜ | Remaining seasons 2009–2025 — only after the test batch has ~6 weeks of GSC data |
 
-v5.A decisions:
-- URL shape — e.g. `/ipl/2016/table` vs `/ipl/table/2016` vs
-  `/ipl/points-table-2016`; must not collide with `/ipl/table` (current
-  season) or `/ipl/qualify/:team`
-- Data source and verification rule — every season file sourced and cited
-  (`_source` per section), same `verified` gate as `season-2026.json`; no
-  number written without a source
-- Per-page content — final table (P/W/L/NR/Pts/NRR), playoffs or final,
-  champion; seasons with a different format or team count (8, 9 and 10
-  teams; 2011 and 2022+ formats; 2008–2010 semi-final era) —
-  `tournaments.js` format per season
-- Team identity across seasons — defunct / renamed franchises (Deccan
-  Chargers, Kochi Tuskers, Pune Warriors, Rising Pune Supergiant, Gujarat
-  Lions, Delhi Daredevils → Capitals, Kings XI Punjab → Punjab Kings) vs
-  current `teams.json`
-- Hub — an "all IPL seasons" index page and how it links from `/ipl` and
-  `/ipl/table`
-- Rollout order — highest-volume / lowest-KD seasons first, or all at once
+v5.A decisions (locked 2026-12-07):
+- **URL** — `/ipl/<year>/points-table/` (e.g. `/ipl/2016/points-table/`):
+  season as a folder leaves room for other per-season pages; slug matches
+  the query wording. The current season stays at `/ipl/table/`.
+- **Current season** — no archive page for the season `season.json`
+  presents; it gets one automatically once `season.json` moves on (2026
+  archives when 2027 starts). Avoids two pages carrying the same table.
+- **Sourcing** — the Wikipedia season article plus one independent source
+  must agree on every table row; arithmetic checks are mandatory
+  (W+L+NR = played, points = 2·W + NR, league wins = losses). A
+  disagreement is logged in the file and the season stays unverified
+  (hidden) — never resolved by guessing. Sources cited per section.
+- **Page content** — final league table (Pos, Team, P, W, L, NR, Pts,
+  NRR), playoffs (2008–2010 semi-finals + final; 2011+ qualifiers), the
+  champion, a one-line format summary, links to the previous / next
+  season. No per-team runs/overs totals.
+- **Format per season** — each `season-<year>.json` carries its own
+  `format` (team count, matches per team, playoff shape), since these vary
+  by season; team counts and formats are confirmed while sourcing, not
+  assumed.
+- **Team identity** — each row stores the name and short code the team had
+  that season (e.g. Delhi Daredevils, Kings XI Punjab) plus an optional
+  `franchiseId` linking renamed franchises to today's `teams.json`
+  (DD → dc, KXIP → pbks); defunct teams carry none. Past tables do not
+  link to the current-season team pages.
+- **Hub** — `/ipl/seasons/`, one row per season with champion and
+  runner-up.
+- **Titles** — "IPL 2016 Points Table — Final Standings & Playoff
+  Results"; `<h1>` "IPL 2016 Points Table".
+- **Rollout** — test batch 2016, 2008, 2011 (highest volume / lowest KD:
+  27,100 KD 16; 12,100 KD 14; 8,100 KD 7) plus the hub; the rest (v5.E)
+  after ~6 weeks of impressions data.
+- **SERP check** — Google India for "ipl points table 2016" (treg SERP,
+  2026-12-07): Pinterest, Flashscore, Livesport, Instagram, a mislabelled
+  CricketAddictor page, Wisden, a PressReader scan; no ESPNcricinfo,
+  Cricbuzz or Wikipedia in the organic results.
 
 ## Needs operator verification
 
