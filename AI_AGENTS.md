@@ -87,10 +87,12 @@ to the portfolio (see `sites/portfolio/AI_AGENTS.md` for the full
 statement):
 
 - **`vN`** — major capability tier (SemVer-MAJOR semantics).
-- **`vN.X`** — phase letter within a tier (A, B, C, …) for
-  internal slicing.
-- **`vN.X.Y`** — numeric sub-phase for follow-up work that lands
-  after `vN.X` shipped.
+- **`vN.X`** — phase letter within a tier (A, B, C, …). Each phase is
+  a shippable slice.
+- **`vN.A` is always the planning / decisions-lock phase.** Build work
+  starts at `.B`.
+- **Two levels only. Never `vN.X.Y`.** Follow-up work inside a tier
+  pushes subsequent phase letters down to make room.
 
 Track current phase + completed work in `docs/prd.md`.
 
@@ -108,5 +110,5 @@ the platform and Wrangler is its config layer — the portfolio declares
 asset handling in a root `wrangler.jsonc`, which this repo now has.
 Unmatched paths return a real HTTP 404 with `dist/404.html`, emitted by
 `scripts/prerender.mjs`. Custom domain is set in the CF Pages dashboard.
-See `docs/CLAUDE.md § Conventions` and `docs/prd.md § Phase 3`.
+See `docs/CLAUDE.md § Conventions` and `docs/prd.md § v3`.
 
