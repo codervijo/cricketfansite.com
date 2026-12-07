@@ -110,3 +110,20 @@ https://search.google.com/search-console directly.
 - **Result:** TBD — review 2026-10-14
 - **Learning:** TBD
 
+
+## 2026-12-07 — stop serving every inner URL as a redirect
+- **Status:** active
+- **KPI:** indexed-page count (URL Inspection on the 14 inner sitemap URLs)
+- **Baseline:** 1/15 indexed (homepage only); the other 14 sampled URLs
+  "unknown to Google". Every inner URL in the sitemap and in internal links
+  (`/ipl/table`, `/ipl/nrr`, `/ipl/qualify/*`) answered 308 → `/<route>/`,
+  and no page had a canonical. GSC queries (all time): 8 impressions on
+  "ipl net run rate calculator" / "ipl nrr calculator" at position ~63, all
+  landing on `/`.
+- **Action:** `wrangler.jsonc` `assets.html_handling: "drop-trailing-slash"`
+  so prerendered `dist/<route>/index.html` serves 200 at `/<route>`;
+  prerender now writes `<link rel="canonical">` matching the sitemap URL.
+  After deploy: resubmit the sitemap, request indexing for `/ipl/nrr` and
+  `/ipl/table`.
+- **Result:** TBD — review 2027-01-04
+- **Learning:** TBD

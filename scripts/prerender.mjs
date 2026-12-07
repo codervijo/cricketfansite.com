@@ -11,6 +11,7 @@ import { routes } from './routes.mjs';
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
+const SITE = (process.env.SITE_URL || 'https://cricketfansite.com').replace(/\/$/, '');
 const SSR_ENTRY = path.join(ROOT, 'dist-ssr', 'entry-server.js');
 
 const templatePath = path.join(DIST, 'index.html');
@@ -55,6 +56,13 @@ for (const r of routes) {
       `<meta name="description" content="${esc(head.description)}" />`,
     );
   }
+
+  // Canonical = the exact URL the sitemap lists and the server answers 200 on
+  // (no trailing slash, see wrangler.jsonc html_handling).
+  page = page.replace(
+    '</head>',
+    `  <link rel="canonical" href="${esc(SITE + r.path)}" />\n  </head>`,
+  );
 
   if (head.jsonLd) {
     // Injected as a real <script> in the static HTML so crawlers see the

@@ -12,6 +12,12 @@
     // HTTP 404 instead. Unlike the Astro sites in this portfolio, which get
     // dist/404.html for free from src/pages/404.astro, this one renders it
     // from the React NotFoundPage at the end of the prerender step.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Prerender writes dist/<route>/index.html. The default
+    // "auto-trailing-slash" serves those at /<route>/ and 308-redirects
+    // /<route> there, while the sitemap and every internal link use
+    // /<route> — so each URL handed to Google was a redirect.
+    // "drop-trailing-slash" serves them at /<route> directly.
+    "html_handling": "drop-trailing-slash"
   }
 }
