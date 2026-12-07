@@ -203,6 +203,8 @@ section is cleared.
       own table — Wikipedia's tables for those seasons cite ESPNcricinfo, so
       the pair is not fully independent. 2016's second source (IBTimes
       India) is independent. Sources are listed in each file and on the page.
+      Operator decision 2026-12-07: keep 2008 and 2011 live with this
+      caveat.
 
 ## Problem
 
