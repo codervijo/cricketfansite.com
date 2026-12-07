@@ -144,3 +144,21 @@ https://search.google.com/search-console directly.
   and peaks during IPL 2027
 - **Result:** TBD — review 2027-01-04 (indexing), then mid-IPL 2027
 - **Learning:** TBD
+
+## 2026-12-07 — past-season tables test batch (v5): 2016, 2008, 2011
+- **Status:** testing
+- **KPI:** impressions / position for "ipl points table 2016", "points
+  table of ipl 2008", "points table ipl 2011" and variants on
+  `/ipl/<year>/points-table/`; indexed-page count for the 4 new URLs
+- **Baseline:** pages did not exist. Serpstat India: 27,100/mo KD 16;
+  12,100 KD 14; 8,100 KD 7. Google India top results for "ipl points table
+  2016" (treg SERP, 2026-12-07): Pinterest, Flashscore, Livesport,
+  Instagram, Wisden — no ESPNcricinfo / Cricbuzz / Wikipedia organically
+- **Action:** `/ipl/2016/points-table/`, `/ipl/2008/points-table/`,
+  `/ipl/2011/points-table/` (final table under period team names,
+  playoffs, champion, format line, sources) + `/ipl/seasons/` hub, linked
+  from `/ipl/`, `/ipl/table/` and the footer
+- **Hypothesis:** weak SERPs for evergreen past-season queries let a new
+  domain rank where it can't for the current-season head term
+- **Result:** TBD — review 2027-01-18 (~6 weeks); decides v5.E (2009–2025)
+- **Learning:** TBD

@@ -1,6 +1,13 @@
 import season from './season.json';
 import iplTeams from '../data/ipl/teams.json';
-import ipl2026 from '../data/ipl/season-2026.json';
+
+// Every season-<year>.json under src/data/ipl/ is picked up automatically —
+// the current season and the archive alike. Dropping in a new file (and
+// flipping its `verified` flag) is all it takes to publish a past season.
+const iplSeasonFiles = import.meta.glob('../data/ipl/season-*.json', { eager: true, import: 'default' });
+const iplSeasons = Object.fromEntries(
+  Object.entries(iplSeasonFiles).map(([path, data]) => [Number(path.match(/season-(\d{4})\.json$/)[1]), data]),
+);
 
 // Tournament registry. Everything tournament-specific lives in a config object
 // here; components and utils take that config (or pieces of it) as input and
@@ -28,7 +35,7 @@ export const ipl = {
     safePoints: 16,
   },
   teams: iplTeams,
-  seasons: { 2026: ipl2026 },
+  seasons: iplSeasons,
 };
 
 export const TOURNAMENTS = { [ipl.id]: ipl };

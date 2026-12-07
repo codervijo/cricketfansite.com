@@ -6,6 +6,8 @@ import PointsTablePage from '../pages/PointsTablePage.jsx';
 import CalculatorsPage from '../pages/CalculatorsPage.jsx';
 import NRRCalculatorPage from '../pages/NRRCalculatorPage.jsx';
 import TeamPage from '../pages/TeamPage.jsx';
+import SeasonArchivePage from '../pages/SeasonArchivePage.jsx';
+import SeasonsHubPage from '../pages/SeasonsHubPage.jsx';
 import NotFoundPage from '../pages/NotFoundPage.jsx';
 
 export default function AppRoutes() {
@@ -18,6 +20,8 @@ export default function AppRoutes() {
         <Route path="/ipl/calculators" element={<CalculatorsPage />} />
         <Route path="/ipl/nrr" element={<NRRCalculatorPage />} />
         <Route path="/ipl/qualify/:team" element={<TeamPage />} />
+        <Route path="/ipl/seasons" element={<SeasonsHubPage />} />
+        <Route path="/ipl/:year/points-table" element={<SeasonArchivePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

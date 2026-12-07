@@ -1,11 +1,13 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Typography, Stack, Button } from '@mui/material';
 import Head from '../components/Head.jsx';
+import { archiveSeasons, seasonsHubPath } from '../utils/archive.js';
 import { activeTournament as t, activeSeason as s } from '../config/tournaments.js';
 import { isComplete, hasResults, seasonLabel, nextSeasonLabel } from '../utils/season.js';
 
 export default function IPLHubPage() {
   const done = isComplete(s);
+  const hasArchive = archiveSeasons(t, s.year).length > 0;
   const label = seasonLabel(t, s);
 
   return (
@@ -44,6 +46,11 @@ export default function IPLHubPage() {
         <Button variant="contained" component={RouterLink} to={`${t.basePath}/nrr/`}>
           NRR Calc
         </Button>
+        {hasArchive && (
+          <Button variant="contained" component={RouterLink} to={seasonsHubPath(t)}>
+            Past seasons
+          </Button>
+        )}
       </Stack>
       <Typography variant="h2" gutterBottom>
         Team pages

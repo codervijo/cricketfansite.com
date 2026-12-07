@@ -12,12 +12,12 @@ Tools-first IPL companion site. Ships a points table, a playoff qualification ca
 
 ## Project structure
 - `src/components/` — reusable UI (PointsTable, QualificationCalculator, NRRCalculator, RunRateCalculator, RequiredRunRateCalculator, ReverseNRRCalculator, SeasonBanner, ResultsPending, FormatSummary, Navbar, Footer, Head)
-- `src/pages/` — route components (Home, IPLHub, PointsTable, Calculators, NRR, Team, NotFound)
+- `src/pages/` — route components (Home, IPLHub, PointsTable, Calculators, NRR, Team, SeasonArchive, SeasonsHub, NotFound)
 - `src/layouts/` — shared shells (MainLayout)
 - `src/routes/` — router config (`index.jsx`)
 - `src/config/` — `season.json` (THE season switch: tournament + year + `live`/`complete`/`upcoming`) and `tournaments.js` (per-tournament format: teams, matches per team, playoff spots, points per win)
 - `src/data/<tournament>/` — static JSON per tournament: `teams.json` (identity only — id, name, short, colour) and `season-<year>.json` (results; rendered only when its `verified` flag is true)
-- `src/utils/` — pure helpers (`nrr.js`, `qualification.js`, `season.js`)
+- `src/utils/` — pure helpers (`nrr.js`, `qualification.js`, `season.js`, `archive.js`)
 - `docs/` — PRD and prompt history
 - `genai/` — exploratory scaffolds from prior tooling (not part of the shipped app)
 
@@ -75,6 +75,7 @@ Do not bypass the Makefile for CI-equivalent runs. If a step needs to happen out
 - Team pages are driven by `src/data/<tournament>/teams.json` keyed by `id` (lowercase short code, e.g. `csk`, `mi`).
 - Season state is read from `src/config/season.json` and nowhere else. Pages branch on the helpers in `src/utils/season.js` (`isComplete`, `hasResults`), never on a hardcoded year or status.
 - Results are rendered only when the season data file's `verified` flag is true. An unverified or unfilled season shows a labelled gap (`ResultsPending`), never placeholder numbers — the site must not assert a standing, a result or a champion it cannot source.
+- Every `src/data/<tournament>/season-<year>.json` is picked up automatically (`import.meta.glob` in `tournaments.js`, `fs.readdirSync` in `scripts/routes.mjs`). A verified file for any season other than the current one publishes `/<t>/<year>/points-table/` and adds it to `/<t>/seasons/` and the sitemap — no code change. Past-season files carry their own `format`, period `teams` (with optional `franchiseId`) and `sources`; `src/data/seasons.test.js` enforces the arithmetic checks.
 - Components and `src/utils/` take tournament config as input (format, team list, base path). Don't bake IPL assumptions into them; adding WTC / BBL / SA20 / MLC should mean a new config entry plus data files, not component edits.
 
 ## Out of scope / don't touch

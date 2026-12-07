@@ -126,9 +126,9 @@ pages, these pages never go stale.
 | # | Status | Feature |
 |---|---|---|
 | v5.A | ✅ | Kickoff / decisions lock (2026-12-07) — decisions below |
-| v5.B | ⬜ | Season data files for the test batch — `src/data/ipl/season-2016.json`, `season-2008.json`, `season-2011.json` — each carrying its own `format`, sourced to the two-source rule, rendered only when `verified` |
-| v5.C | ⬜ | Season page at `/ipl/<year>/points-table/` (table, playoffs via the existing label-driven component, champion, format line, prev/next links); `routes.mjs` generates one route per verified completed season other than the current one |
-| v5.D | ⬜ | Seasons hub `/ipl/seasons/` (champion + runner-up per season) linked from `/ipl/`, `/ipl/table/` and the footer; per-season `<title>`, meta description, single `<h1>` |
+| v5.B | ✅ | Season data files for the test batch — `src/data/ipl/season-2016.json`, `season-2008.json`, `season-2011.json` — each carrying its own `format`, sourced to the two-source rule, rendered only when `verified` |
+| v5.C | ✅ | Season page at `/ipl/<year>/points-table/` (table, playoffs via the existing label-driven component, champion, format line, prev/next links); `routes.mjs` generates one route per verified completed season other than the current one |
+| v5.D | ✅ | Seasons hub `/ipl/seasons/` (champion + runner-up per season) linked from `/ipl/`, `/ipl/table/` and the footer; per-season `<title>`, meta description, single `<h1>` |
 | v5.E | ⬜ | Remaining seasons 2009–2025 — only after the test batch has ~6 weeks of GSC data |
 
 v5.A decisions (locked 2026-12-07):
@@ -195,6 +195,14 @@ section is cleared.
       NRR match.
 - [ ] Champion / runner-up and the four match winners. Cross-checked across
       two sources; lowest risk of the three.
+- [ ] Past seasons 2008, 2011, 2016 (`src/data/ipl/season-<year>.json`,
+      added 2026-12-07 for v5.B). Each passes the arithmetic checks
+      (enforced by `src/data/seasons.test.js`) and two sources agreed on
+      every table row and playoff match. Independence caveat: for 2008 the
+      second source is an archived ESPNcricinfo table and for 2011 ESPN's
+      own table — Wikipedia's tables for those seasons cite ESPNcricinfo, so
+      the pair is not fully independent. 2016's second source (IBTimes
+      India) is independent. Sources are listed in each file and on the page.
 
 ## Problem
 

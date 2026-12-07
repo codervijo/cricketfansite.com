@@ -55,4 +55,28 @@ const teamRoutes = teams.map((t) => ({
   standings: true,
 }));
 
-export const routes = [...staticRoutes, ...teamRoutes];
+// Past-season archive (v5): every verified season-<year>.json other than the
+// season season.json presents. Mirrors src/utils/archive.js — keep in step.
+const dataDir = path.join(ROOT, 'src', 'data', tournamentId);
+export const archiveSeasons = fs
+  .readdirSync(dataDir)
+  .map((f) => f.match(/^season-(\d{4})\.json$/))
+  .filter(Boolean)
+  .map((m) => ({ year: Number(m[1]), data: readJson('src', 'data', tournamentId, m[0]) }))
+  .filter((s) => s.year !== season.year && s.data.verified === true)
+  .sort((a, b) => b.year - a.year);
+
+const isDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+const archiveRoutes = archiveSeasons.length
+  ? [
+      { path: `${basePath}/seasons/`, priority: '0.7', changefreq: 'monthly' },
+      ...archiveSeasons.map((s) => ({
+        path: `${basePath}/${s.year}/points-table/`,
+        priority: '0.7',
+        changefreq: 'yearly',
+        lastmod: isDate(s.data.lastUpdated) ? s.data.lastUpdated : undefined,
+      })),
+    ]
+  : [];
+
+export const routes = [...staticRoutes, ...teamRoutes, ...archiveRoutes];

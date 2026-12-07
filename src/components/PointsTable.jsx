@@ -23,6 +23,7 @@ export default function PointsTable({
   playoffSpots = 0,
   qualifiedKey = null,
   ariaLabel = 'Points table',
+  linkTeams = true,
 }) {
   const qualified = (row, idx) =>
     qualifiedKey ? row[qualifiedKey] === true : playoffSpots > 0 && idx < playoffSpots;
@@ -59,13 +60,17 @@ export default function PointsTable({
               <TableCell>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Box sx={{ width: 6, height: 24, bgcolor: t.color, borderRadius: 0.5 }} />
-                  <Link
-                    component={RouterLink}
-                    to={`${basePath}/qualify/${t.id}/`}
-                    underline="hover"
-                  >
-                    {t.name}
-                  </Link>
+                  {linkTeams ? (
+                    <Link
+                      component={RouterLink}
+                      to={`${basePath}/qualify/${t.id}/`}
+                      underline="hover"
+                    >
+                      {t.name}
+                    </Link>
+                  ) : (
+                    t.name
+                  )}
                 </Box>
               </TableCell>
               <TableCell align="right">{t.played}</TableCell>

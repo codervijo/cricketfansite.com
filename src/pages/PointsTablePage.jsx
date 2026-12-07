@@ -1,6 +1,7 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Typography, Stack, Button, Box } from '@mui/material';
 import Head from '../components/Head.jsx';
+import { archiveSeasons, seasonsHubPath } from '../utils/archive.js';
 import PointsTable from '../components/PointsTable.jsx';
 import ResultsPending from '../components/ResultsPending.jsx';
 import FormatSummary from '../components/FormatSummary.jsx';
@@ -19,6 +20,7 @@ import {
 
 export default function PointsTablePage() {
   const done = isComplete(s);
+  const hasArchive = archiveSeasons(t, s.year).length > 0;
   const rows = standingsRows(t, s);
   const label = seasonLabel(t, s);
   const updated = formatDate(lastUpdated(s));
@@ -94,6 +96,11 @@ export default function PointsTablePage() {
         <Button component={RouterLink} to={`${t.basePath}/nrr/`} variant="outlined">
           Open NRR Calc
         </Button>
+        {hasArchive && (
+          <Button component={RouterLink} to={seasonsHubPath(t)} variant="outlined">
+            Past seasons
+          </Button>
+        )}
       </Stack>
     </>
   );

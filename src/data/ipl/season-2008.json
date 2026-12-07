@@ -1,0 +1,61 @@
+{
+  "tournamentId": "ipl",
+  "year": 2008,
+  "verified": true,
+  "lastUpdated": "2026-12-07",
+  "_verify": "Search-sourced, not operator-checked. League table from Wikipedia '2008 Indian Premier League' (rendered Sports table) and ESPNcricinfo's 2007/08 IPL points table (archived 2010-04-14 via web.archive.org; live ESPNcricinfo returns 403). All 8 rows agree on position, P, W, L, NR, points and NRR; ESPNcricinfo also shows Tied = 0 for every team. Caveat: Wikipedia's table cites ESPNcricinfo as its source, so the two are not fully independent; Cricbuzz's points-table page served no table data in static HTML and iplt20.com has no 2008 points-table page (404). Points rules per Wikipedia: win 2, no result 1, loss 0; ties decided by bowl-out (none occurred). One no-result: Delhi Daredevils v Kolkata Knight Riders, 22 May 2008, Feroz Shah Kotla, abandoned without a ball bowled (rain). Checks: W+L+NR=P for all rows; points=2W+NR for all rows; sum W=55=sum L. Note DD (4th, 15 pts) ranks above MI (5th, 14 pts) despite lower NRR because ranking is points first. Playoffs (2 semi-finals + final) cross-checked between Wikipedia and archived ESPNcricinfo scorecards; teams, winners, margins and dates agree. Venue strings are Wikipedia's; ESPNcricinfo names the final venue 'Dr DY Patil Sports Academy, Mumbai'.",
+  "format": {
+    "teams": 8,
+    "matchesPerTeam": 14,
+    "playoffs": "semifinals",
+    "summary": "8 teams played a double round-robin of 14 matches each; the top four reached the semi-finals."
+  },
+  "teams": [
+    { "id": "rr", "name": "Rajasthan Royals", "short": "RR", "franchiseId": "rr" },
+    { "id": "kxip", "name": "Kings XI Punjab", "short": "KXIP", "franchiseId": "pbks" },
+    { "id": "csk", "name": "Chennai Super Kings", "short": "CSK", "franchiseId": "csk" },
+    { "id": "dd", "name": "Delhi Daredevils", "short": "DD", "franchiseId": "dc" },
+    { "id": "mi", "name": "Mumbai Indians", "short": "MI", "franchiseId": "mi" },
+    { "id": "kkr", "name": "Kolkata Knight Riders", "short": "KKR", "franchiseId": "kkr" },
+    { "id": "rcb", "name": "Royal Challengers Bangalore", "short": "RCB", "franchiseId": "rcb" },
+    { "id": "dch", "name": "Deccan Chargers", "short": "DC", "franchiseId": null }
+  ],
+  "standings": [
+    { "teamId": "rr", "position": 1, "played": 14, "wins": 11, "losses": 3, "noResults": 0, "points": 22, "nrr": 0.632, "madePlayoffs": true },
+    { "teamId": "kxip", "position": 2, "played": 14, "wins": 10, "losses": 4, "noResults": 0, "points": 20, "nrr": 0.509, "madePlayoffs": true },
+    { "teamId": "csk", "position": 3, "played": 14, "wins": 8, "losses": 6, "noResults": 0, "points": 16, "nrr": -0.192, "madePlayoffs": true },
+    { "teamId": "dd", "position": 4, "played": 14, "wins": 7, "losses": 6, "noResults": 1, "points": 15, "nrr": 0.342, "madePlayoffs": true },
+    { "teamId": "mi", "position": 5, "played": 14, "wins": 7, "losses": 7, "noResults": 0, "points": 14, "nrr": 0.570, "madePlayoffs": false },
+    { "teamId": "kkr", "position": 6, "played": 14, "wins": 6, "losses": 7, "noResults": 1, "points": 13, "nrr": -0.147, "madePlayoffs": false },
+    { "teamId": "rcb", "position": 7, "played": 14, "wins": 4, "losses": 10, "noResults": 0, "points": 8, "nrr": -1.160, "madePlayoffs": false },
+    { "teamId": "dch", "position": 8, "played": 14, "wins": 2, "losses": 12, "noResults": 0, "points": 4, "nrr": -0.467, "madePlayoffs": false }
+  ],
+  "playoffs": {
+    "_source": "https://en.wikipedia.org/wiki/2008_Indian_Premier_League (bracket + match boxes) cross-checked against archived ESPNcricinfo scorecards for matches 336038, 336039, 336040: teams, winner, margin, date and city agree for all three matches.",
+    "champion": "rr",
+    "runnerUp": "csk",
+    "matches": [
+      { "id": "semifinal1", "label": "Semi-final 1", "teams": ["rr", "dd"], "winner": "rr", "margin": "105 runs", "date": "2008-05-30", "venue": "Wankhede Stadium, Mumbai", "eliminationLabel": "Lost semi-final" },
+      { "id": "semifinal2", "label": "Semi-final 2", "teams": ["kxip", "csk"], "winner": "csk", "margin": "9 wickets", "date": "2008-05-31", "venue": "Wankhede Stadium, Mumbai", "eliminationLabel": "Lost semi-final" },
+      { "id": "final", "label": "Final", "teams": ["rr", "csk"], "winner": "rr", "margin": "3 wickets", "date": "2008-06-01", "venue": "DY Patil Stadium, Navi Mumbai", "eliminationLabel": "Runners-up" }
+    ]
+  },
+  "sources": {
+    "standings": [
+      "https://en.wikipedia.org/wiki/2008_Indian_Premier_League",
+      "http://web.archive.org/web/20100414185045/http://www.cricinfo.com:80/ipl/engine/series/313494.html?view=pointstable"
+    ],
+    "playoffs": [
+      "https://en.wikipedia.org/wiki/2008_Indian_Premier_League",
+      "http://web.archive.org/web/20100329230427/http://www.cricinfo.com:80/ipl/engine/match/336038.html",
+      "http://web.archive.org/web/20100420101617/http://www.cricinfo.com:80/ipl/engine/match/336039.html",
+      "http://web.archive.org/web/20100418190335/http://www.cricinfo.com:80/ipl/engine/match/336040.html"
+    ]
+  },
+  "checks": {
+    "rowsAgree": "All 8 rows identical across Wikipedia and archived ESPNcricinfo (position, P, W, L, NR, Pts, NRR). Wikipedia's table cites ESPNcricinfo, so independence is partial.",
+    "wldEqualsPlayed": true,
+    "pointsFormula": true,
+    "winsEqualLosses": true
+  }
+}

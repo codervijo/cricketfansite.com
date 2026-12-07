@@ -18,7 +18,7 @@ const standingsLastmod =
   season.status !== 'live' && isDate(seasonData.lastUpdated)
     ? seasonData.lastUpdated
     : today;
-const lastmodFor = (r) => (r.standings ? standingsLastmod : today);
+const lastmodFor = (r) => r.lastmod ?? (r.standings ? standingsLastmod : today);
 
 const all = routes;
 

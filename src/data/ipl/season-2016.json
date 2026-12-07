@@ -1,0 +1,60 @@
+{
+  "tournamentId": "ipl",
+  "year": 2016,
+  "verified": true,
+  "lastUpdated": "2026-12-07",
+  "_verify": "Search-sourced, not operator-checked. Standings: Wikipedia '2016 Indian Premier League' points table and IBTimes India 'IPL 2016 final standings' table agree on all 8 rows (position, P, W, L, NR, points, NRR). Playoffs: Wikipedia playoff section cross-checked against CricTracker IPL 2016 fixtures archive (teams, winners, margins, dates, venues agree; CricTracker uses the current venue name 'Arun Jaitley Stadium' for Feroz Shah Kotla and 'Bengaluru' spelling; Wikipedia names kept). Wikipedia text read does not state points rules or any tied/super-over league match; points = 2*W + NR holds for every row with NR = 0. Sum W = 56 = sum L. ESPNcricinfo returned 403.",
+  "format": {
+    "teams": 8,
+    "matchesPerTeam": 14,
+    "playoffs": "qualifiers",
+    "summary": "8 teams played a double round-robin of 14 matches each; the top four reached the playoffs (Qualifier 1, Eliminator, Qualifier 2, Final)."
+  },
+  "teams": [
+    { "id": "gl", "name": "Gujarat Lions", "short": "GL", "franchiseId": null },
+    { "id": "rcb", "name": "Royal Challengers Bangalore", "short": "RCB", "franchiseId": "rcb" },
+    { "id": "srh", "name": "Sunrisers Hyderabad", "short": "SRH", "franchiseId": "srh" },
+    { "id": "kkr", "name": "Kolkata Knight Riders", "short": "KKR", "franchiseId": "kkr" },
+    { "id": "mi", "name": "Mumbai Indians", "short": "MI", "franchiseId": "mi" },
+    { "id": "dd", "name": "Delhi Daredevils", "short": "DD", "franchiseId": "dc" },
+    { "id": "rps", "name": "Rising Pune Supergiants", "short": "RPS", "franchiseId": null },
+    { "id": "kxip", "name": "Kings XI Punjab", "short": "KXIP", "franchiseId": "pbks" }
+  ],
+  "standings": [
+    { "teamId": "gl", "position": 1, "played": 14, "wins": 9, "losses": 5, "noResults": 0, "points": 18, "nrr": -0.374, "madePlayoffs": true },
+    { "teamId": "rcb", "position": 2, "played": 14, "wins": 8, "losses": 6, "noResults": 0, "points": 16, "nrr": 0.932, "madePlayoffs": true },
+    { "teamId": "srh", "position": 3, "played": 14, "wins": 8, "losses": 6, "noResults": 0, "points": 16, "nrr": 0.245, "madePlayoffs": true },
+    { "teamId": "kkr", "position": 4, "played": 14, "wins": 8, "losses": 6, "noResults": 0, "points": 16, "nrr": 0.106, "madePlayoffs": true },
+    { "teamId": "mi", "position": 5, "played": 14, "wins": 7, "losses": 7, "noResults": 0, "points": 14, "nrr": -0.146, "madePlayoffs": false },
+    { "teamId": "dd", "position": 6, "played": 14, "wins": 7, "losses": 7, "noResults": 0, "points": 14, "nrr": -0.155, "madePlayoffs": false },
+    { "teamId": "rps", "position": 7, "played": 14, "wins": 5, "losses": 9, "noResults": 0, "points": 10, "nrr": 0.015, "madePlayoffs": false },
+    { "teamId": "kxip", "position": 8, "played": 14, "wins": 4, "losses": 10, "noResults": 0, "points": 8, "nrr": -0.646, "madePlayoffs": false }
+  ],
+  "playoffs": {
+    "_source": "https://en.wikipedia.org/wiki/2016_Indian_Premier_League (playoffs section) cross-checked with https://www.crictracker.com/t20/ipl-indian-premier-league/archives-ipl-2016/fixtures/ — teams, winners, margins, dates and venues agree (CricTracker lists Feroz Shah Kotla under its current name Arun Jaitley Stadium).",
+    "champion": "srh",
+    "runnerUp": "rcb",
+    "matches": [
+      { "id": "qualifier1", "label": "Qualifier 1", "teams": ["gl", "rcb"], "winner": "rcb", "margin": "4 wickets", "date": "2016-05-24", "venue": "M. Chinnaswamy Stadium, Bangalore", "eliminationLabel": null },
+      { "id": "eliminator", "label": "Eliminator", "teams": ["srh", "kkr"], "winner": "srh", "margin": "22 runs", "date": "2016-05-25", "venue": "Feroz Shah Kotla, Delhi", "eliminationLabel": "Lost Eliminator" },
+      { "id": "qualifier2", "label": "Qualifier 2", "teams": ["gl", "srh"], "winner": "srh", "margin": "4 wickets", "date": "2016-05-27", "venue": "Feroz Shah Kotla, Delhi", "eliminationLabel": "Lost Qualifier 2" },
+      { "id": "final", "label": "Final", "teams": ["srh", "rcb"], "winner": "srh", "margin": "8 runs", "date": "2016-05-29", "venue": "M. Chinnaswamy Stadium, Bangalore", "eliminationLabel": "Runners-up" }
+    ]
+  },
+  "sources": {
+    "standings": [
+      "https://en.wikipedia.org/wiki/2016_Indian_Premier_League",
+      "https://www.ibtimes.co.in/ipl-2016-final-standings-how-points-table-looks-after-league-stages-ipl-9-679712"
+    ],
+    "playoffs": [
+      "https://en.wikipedia.org/wiki/2016_Indian_Premier_League",
+      "https://www.crictracker.com/t20/ipl-indian-premier-league/archives-ipl-2016/fixtures/"
+    ]
+  },
+  "checks": {
+    "rowsAgree": "All 8 rows identical across Wikipedia and IBTimes India (position, P, W, L, NR, points, NRR).",
+    "wldEqualsPlayed": true,
+    "pointsFormula": true,
+    "winsEqualLosses": true
+  }
+}
