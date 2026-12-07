@@ -56,7 +56,7 @@ Notes:
   Chandigarh); Final RCB by 5 wickets (31 May, Ahmedabad). From the
   ESPNcricinfo IPL 2026 match pages; provenance in `playoffs._source`.
 
-### v4 — Reverse NRR ⬜
+### v4 — Reverse NRR 🟡
 
 Answer the question fans actually ask mid-tournament: "what do we need to
 reach NRR X / overtake team Y?" — as a mode on `/ipl/nrr/`. Added
@@ -71,22 +71,44 @@ India: "nrr calculator" 6,600/mo KD 29, "cricket nrr calculator" 880 KD 21.
 
 | # | Status | Feature |
 |---|---|---|
-| v4.A | ⬜ | Kickoff / decisions lock — see the decisions list below |
-| v4.B | ⬜ | Pure reverse-NRR helpers in `src/utils/nrr.js` (target NRR → required winning margin batting first, and overs to chase in when chasing), with unit tests |
-| v4.C | ⬜ | Reverse NRR mode on `/ipl/nrr/` (alongside NRR / Run Rate / Required Run Rate), worked example, FAQ entry + FAQPage JSON-LD from the same array |
+| v4.A | ✅ | Kickoff / decisions lock (2026-12-07) — decisions below |
+| v4.B | ⬜ | Pure reverse-NRR helpers in `src/utils/nrr.js` (target NRR → minimum winning margin batting first; latest ball to finish a chase); add Vitest as the project's test runner, with unit tests for both helpers and every edge case below |
+| v4.C | ⬜ | Reverse NRR as the 4th tab on `/ipl/nrr/` (manual entry), both answers shown together, assumptions shown on the page, worked example in the page's H2 explainer sections, FAQ entry + FAQPage JSON-LD from the same array |
+| v4.D | ⬜ | Per-team tournament totals in the season data (`runsFor`, `oversFor`, `runsAgainst`, `oversAgainst`), every value sourced and cited, behind the existing `verified` gate; team picker on the Reverse NRR tab pre-fills the user's totals and team Y's NRR when the file has verified totals |
 
-v4.A decisions:
-- Inputs — tournament totals (runs/overs for and against) plus the next
-  match's scheduled overs and an assumed first-innings score; target as an
-  NRR value or "pass team Y" (Y's NRR entered, or read from the season
-  data while live)
-- Outputs — batting first: minimum winning margin in runs; chasing: the
-  latest over/ball to finish the chase; "not reachable" handling
-- All-out rule (innings counts the full over quota) and base-six overs
-  notation, consistent with the existing NRR mode
-- Same URL vs its own page — tab on `/ipl/nrr/` (consolidates the
-  ranking target) or a separate `/ipl/nrr/reverse/` page
-- Competition-agnostic copy (T20, ODI, any league), matching `/ipl/nrr/`
+v4.A decisions (locked 2026-12-07):
+- **Placement** — 4th tab on `/ipl/nrr/` (alongside NRR / Run Rate /
+  Required Run Rate), not its own URL: consolidates signals on the one
+  page targeting "nrr calculator".
+- **Formulas** — team totals Rf/Of (runs scored / overs faced), Ra/Oa
+  (runs conceded / overs bowled); next match N overs; first-innings
+  score S; target NRR T.
+  - Batting first: win by at least
+    `m = (Ra+S) − (Oa+N)·((Rf+S)/(Of+N) − T)` runs, rounded up.
+  - Chasing: reach S+1 within
+    `x = (Rf+S+1) / (T + (Ra+S)/(Oa+N)) − Of` overs, rounded down to
+    the last full ball.
+- **Outputs** — both answers at once ("win by X runs" / "chase within
+  Y.Z overs"), the way broadcasters quote it.
+- **Assumptions (stated on the page)** — every innings counts the full N
+  overs, all-out included; a chase ends on exactly S+1 runs.
+- **Edge cases** — "any win is enough"; "not reachable batting first"
+  when the required margin exceeds S; "not reachable chasing" when
+  x ≤ 0.
+- **Target** — either an NRR value or "pass team Y" (Y's NRR, entered or
+  picked). "Pass" means strictly greater; Y's NRR is held fixed (Y's own
+  next match ignored). Note on the page that published NRRs are rounded
+  to 3 decimals.
+- **Scope** — wins only. "How heavily can we lose and stay above the
+  target" (same formula, sign flipped) is out of v4; candidate for a
+  later phase.
+- **Prefill** — yes, from the season data (v4.D). The data file today
+  stores only each team's NRR, so per-team runs/overs for and against
+  must be added and sourced; no value is written without a source. The
+  tab works fully by manual entry when totals are absent or unverified.
+- **Format** — competition-agnostic copy; match overs is an input
+  (default 20, editable for ODI / custom); base-six overs notation via the
+  existing `oversToDecimal`.
 
 ### v5 — Past-season tables ⬜
 
