@@ -1,5 +1,5 @@
 {
-  "_verify": "PENDING OPERATOR VERIFICATION (flagged 2026-09-16). Every figure in this file is search-sourced, not operator-supplied. Note that `verified: true` below means \"sourced and internally consistent, safe to render\" \u2014 it does NOT mean a human has checked it. Standings: Wikipedia 2026_Indian_Premier_League, cross-checked against reporting on the top six and validated arithmetically (69 W / 69 L, one abandoned match, every points total = wins x 2 + no-results). Playoff margins/dates/venues: ESPNcricinfo series 1510719. Spot-check first: qualifier1.margin (\"92 runs\") and the New Chandigarh venue naming (ESPNcricinfo says \"New Chandigarh\", Wikipedia says \"Maharaja Yadavindra Singh Stadium\"; some sources say \"Mullanpur\"). Delete this key once checked.",
+  "_verify": "PENDING OPERATOR VERIFICATION (flagged 2026-09-16). Every figure in this file is search-sourced, not operator-supplied. Note that `verified: true` below means \"sourced and internally consistent, safe to render\" — it does NOT mean a human has checked it. Standings: Wikipedia 2026_Indian_Premier_League, cross-checked against reporting on the top six and validated arithmetically (69 W / 69 L, one abandoned match, every points total = wins x 2 + no-results). Playoff margins/dates/venues: ESPNcricinfo series 1510719. Spot-check first: qualifier1.margin (\"92 runs\") and the New Chandigarh venue naming (ESPNcricinfo says \"New Chandigarh\", Wikipedia says \"Maharaja Yadavindra Singh Stadium\"; some sources say \"Mullanpur\"). Delete this key once checked. Per-team totals (runsFor/oversFor/runsAgainst/oversAgainst, added 2026-12-07): single primary source (CricketAddictor, see totalsSource), second source for RCB only; ESPNcricinfo/Cricbuzz/iplt20 could not be fetched. Internally consistent (all 10 NRRs reproduce, league sums balance).",
   "tournamentId": "ipl",
   "year": 2026,
   "verified": true,
@@ -15,7 +15,11 @@
       "noResults": 0,
       "points": 18,
       "nrr": 0.783,
-      "madePlayoffs": true
+      "madePlayoffs": true,
+      "runsFor": 2642,
+      "oversFor": "254.2",
+      "runsAgainst": 2619,
+      "oversAgainst": "272.4"
     },
     {
       "teamId": "gt",
@@ -26,7 +30,11 @@
       "noResults": 0,
       "points": 18,
       "nrr": 0.695,
-      "madePlayoffs": true
+      "madePlayoffs": true,
+      "runsFor": 2558,
+      "oversFor": "270.4",
+      "runsAgainst": 2434,
+      "oversAgainst": "278.0"
     },
     {
       "teamId": "srh",
@@ -37,7 +45,11 @@
       "noResults": 0,
       "points": 18,
       "nrr": 0.524,
-      "madePlayoffs": true
+      "madePlayoffs": true,
+      "runsFor": 2854,
+      "oversFor": "276.1",
+      "runsAgainst": 2675,
+      "oversAgainst": "272.4"
     },
     {
       "teamId": "rr",
@@ -48,7 +60,11 @@
       "noResults": 0,
       "points": 16,
       "nrr": 0.189,
-      "madePlayoffs": true
+      "madePlayoffs": true,
+      "runsFor": 2619,
+      "oversFor": "259.4",
+      "runsAgainst": 2649,
+      "oversAgainst": "267.4"
     },
     {
       "teamId": "pbks",
@@ -59,7 +75,11 @@
       "noResults": 1,
       "points": 15,
       "nrr": 0.309,
-      "madePlayoffs": false
+      "madePlayoffs": false,
+      "runsFor": 2711,
+      "oversFor": "250.0",
+      "runsAgainst": 2718,
+      "oversAgainst": "258.0"
     },
     {
       "teamId": "dc",
@@ -70,7 +90,11 @@
       "noResults": 0,
       "points": 14,
       "nrr": -0.651,
-      "madePlayoffs": false
+      "madePlayoffs": false,
+      "runsFor": 2559,
+      "oversFor": "272.4",
+      "runsAgainst": 2581,
+      "oversAgainst": "257.1"
     },
     {
       "teamId": "kkr",
@@ -81,7 +105,11 @@
       "noResults": 1,
       "points": 13,
       "nrr": -0.147,
-      "madePlayoffs": false
+      "madePlayoffs": false,
+      "runsFor": 2284,
+      "oversFor": "251.1",
+      "runsAgainst": 2384,
+      "oversAgainst": "258.0"
     },
     {
       "teamId": "csk",
@@ -92,7 +120,11 @@
       "noResults": 0,
       "points": 12,
       "nrr": -0.345,
-      "madePlayoffs": false
+      "madePlayoffs": false,
+      "runsFor": 2530,
+      "oversFor": "275.0",
+      "runsAgainst": 2512,
+      "oversAgainst": "263.1"
     },
     {
       "teamId": "mi",
@@ -103,7 +135,11 @@
       "noResults": 0,
       "points": 8,
       "nrr": -0.584,
-      "madePlayoffs": false
+      "madePlayoffs": false,
+      "runsFor": 2553,
+      "oversFor": "268.4",
+      "runsAgainst": 2636,
+      "oversAgainst": "261.2"
     },
     {
       "teamId": "lsg",
@@ -114,7 +150,11 @@
       "noResults": 0,
       "points": 8,
       "nrr": -0.74,
-      "madePlayoffs": false
+      "madePlayoffs": false,
+      "runsFor": 2514,
+      "oversFor": "275.3",
+      "runsAgainst": 2616,
+      "oversAgainst": "265.1"
     }
   ],
   "playoffs": {
@@ -175,5 +215,12 @@
         "eliminationLabel": "Runners-up"
       }
     ]
+  },
+  "totalsSource": {
+    "note": "League-stage runs/overs for and against (after match 70, no playoffs). Overs in cricket notation; all-out innings count the full quota.",
+    "source": "https://cricketaddictor.com/cricket-news/ipl-points-table-2026-updated-standings-orange-cap-purple-cap-after-kkr-vs-dc-match-70-456665/",
+    "crossCheck": "RCB only: https://iplpointstable.com.in/2026/",
+    "retrieved": "2026-12-07",
+    "validation": "Every team's NRR recomputed from these totals matches standings[].nrr to 3 dp; league runs for = against (25824) and balls for = against (15923)."
   }
 }

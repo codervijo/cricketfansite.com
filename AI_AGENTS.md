@@ -11,7 +11,7 @@ Tools-first IPL companion site. Ships a points table, a playoff qualification ca
 - React Router v6 (client-side routing, including dynamic `/ipl/qualify/:team`)
 
 ## Project structure
-- `src/components/` — reusable UI (PointsTable, QualificationCalculator, NRRCalculator, RunRateCalculator, RequiredRunRateCalculator, SeasonBanner, ResultsPending, FormatSummary, Navbar, Footer, Head)
+- `src/components/` — reusable UI (PointsTable, QualificationCalculator, NRRCalculator, RunRateCalculator, RequiredRunRateCalculator, ReverseNRRCalculator, SeasonBanner, ResultsPending, FormatSummary, Navbar, Footer, Head)
 - `src/pages/` — route components (Home, IPLHub, PointsTable, Calculators, NRR, Team, NotFound)
 - `src/layouts/` — shared shells (MainLayout)
 - `src/routes/` — router config (`index.jsx`)
@@ -57,7 +57,7 @@ make test proj=cricketfansite.com
 `make test proj=cricketfansite.com` does, in order:
 1. `pnpm install` inside `cricketfansite.com/`
 2. `pnpm build` (Vite production build → `dist/`)
-3. `pnpm test` (tolerated to fail until a unit-test runner is added)
+3. `pnpm test` (Vitest — `vitest run`)
 4. `pnpm test:seo` if a `test:seo` script is present in `package.json`
 
 When adding tests:

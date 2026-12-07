@@ -5,13 +5,22 @@ import Head from '../components/Head.jsx';
 import NRRCalculator from '../components/NRRCalculator.jsx';
 import RunRateCalculator from '../components/RunRateCalculator.jsx';
 import RequiredRunRateCalculator from '../components/RequiredRunRateCalculator.jsx';
-import { activeTournament as t } from '../config/tournaments.js';
+import ReverseNRRCalculator from '../components/ReverseNRRCalculator.jsx';
+import { activeTournament as t, activeSeason } from '../config/tournaments.js';
+import { standingsRows, seasonLabel } from '../utils/season.js';
 
 const MODES = [
   { key: 'nrr', label: 'Net Run Rate' },
   { key: 'rr', label: 'Run Rate' },
   { key: 'rrr', label: 'Required Run Rate' },
+  { key: 'reverse', label: 'Reverse NRR' },
 ];
+
+// Teams with verified league totals, for the Reverse NRR pickers. Empty when
+// the season data has no totals — the tab then works by manual entry only.
+const totalsTeams = standingsRows(t, activeSeason).filter(
+  (row) => row.runsFor != null && row.oversFor != null && row.runsAgainst != null && row.oversAgainst != null,
+);
 
 // Single source for the FAQ: rendered on the page AND serialised into the
 // FAQPage JSON-LD below, so the structured data can never claim a question the
@@ -28,6 +37,10 @@ const FAQ = [
   {
     q: 'Why is 19.5 overs not 19.5 in the maths?',
     a: 'Overs are written in a base-six notation: the digit after the point is balls, not tenths. 19.5 overs means 19 overs and 5 balls, which is 19.833 overs for arithmetic. The calculators on this page convert it for you.',
+  },
+  {
+    q: 'What margin do we need to pass another team on net run rate?',
+    a: 'Add the next match to your tournament totals and solve for the result. Batting first, the winning margin raises your NRR by cutting the runs you concede; chasing, finishing earlier raises it by cutting the overs you face. The Reverse NRR tab does this for both cases: enter your totals, the first-innings score and the other team’s NRR, and it returns the smallest winning margin and the latest over by which the chase must be finished.',
   },
 ];
 
@@ -61,15 +74,16 @@ export default function NRRCalculatorPage() {
     <>
       <Head
         title="Net Run Rate Calculator (NRR) — Run Rate & Required Run Rate"
-        description="Calculate net run rate, run rate and required run rate for any cricket match or league. Handles cricket overs notation (19.5 = 19 overs, 5 balls) and all-out innings. Free, no signup."
+        description="Calculate net run rate, run rate, required run rate and reverse NRR (the margin needed to pass a team) for any cricket match or league. Handles cricket overs notation (19.5 = 19 overs, 5 balls) and all-out innings. Free, no signup."
         jsonLd={jsonLd}
       />
       <Typography variant="h1" gutterBottom>
         Net Run Rate Calculator
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-        Three calculators in one: season or match net run rate, a plain run rate,
-        and the rate a side needs in a chase. Works for any limited-overs
+        Four calculators in one: season or match net run rate, a plain run rate,
+        the rate a side needs in a chase, and reverse NRR — the winning margin
+        or chase speed needed to reach a target net run rate. Works for any limited-overs
         competition — T20 leagues, ODIs, domestic one-day cups.
       </Typography>
 
@@ -105,6 +119,12 @@ export default function NRRCalculatorPage() {
               {m.key === 'nrr' && <NRRCalculator heading={null} />}
               {m.key === 'rr' && <RunRateCalculator />}
               {m.key === 'rrr' && <RequiredRunRateCalculator />}
+              {m.key === 'reverse' && (
+                <ReverseNRRCalculator
+                  teams={totalsTeams}
+                  seasonLabel={totalsTeams.length ? seasonLabel(t, activeSeason) : null}
+                />
+              )}
             </>
           )}
         </Box>
@@ -158,6 +178,24 @@ export default function NRRCalculatorPage() {
           'Over a season a team scores 1,800 runs from 200 overs — a run rate of 9.00.',
           'It concedes 1,700 runs from 200 overs — 8.50.',
           '9.00 − 8.50 = +0.500 net run rate.',
+        ]}
+      />
+
+      <Typography variant="h2" gutterBottom sx={{ mt: 4 }}>
+        Reverse NRR
+      </Typography>
+      <Typography variant="body1" sx={{ mb: 2 }}>
+        Reverse NRR works backwards from a target: what result in the next match
+        lifts a team to a given net run rate, or above a rival&rsquo;s. Batting
+        first the answer is a winning margin; chasing it is how early the target
+        has to be reached.
+      </Typography>
+      <Example
+        title="Worked example"
+        lines={[
+          'A team has scored 1,500 runs in 160 overs and conceded 1,520 in 160 — NRR −0.125. It wants +0.100 after its next 20-over match.',
+          'Batting first and making 180: win by 38 runs (opponent 142). Totals become 1,680/180 for and 1,662/180 against — 9.333 − 9.233 = +0.100. A 37-run win only reaches +0.094.',
+          'Chasing 180: reach 181 within 16.0 overs. Totals become 1,681/176 for and 1,700/180 against — 9.551 − 9.444 = +0.107.',
         ]}
       />
 

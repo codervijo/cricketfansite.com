@@ -127,3 +127,20 @@ https://search.google.com/search-console directly.
   resubmit the sitemap, request indexing for `/ipl/nrr/` and `/ipl/table/`.
 - **Result:** TBD — review 2027-01-04
 - **Learning:** TBD
+
+## 2026-12-07 — Reverse NRR tab on /ipl/nrr/ (v4)
+- **Status:** active
+- **KPI:** impressions / position for "nrr calculator" and "cricket nrr
+  calculator" on `/ipl/nrr/`; secondary: queries containing "margin",
+  "pass", "need" + nrr
+- **Baseline:** `/ipl/nrr/` not indexed; Google India top 9 for "nrr
+  calculator" (treg SERP, 2026-12-07) are all forward-only calculators
+- **Action:** 4th tab "Reverse NRR" — smallest winning margin batting first
+  and latest ball to finish a chase to reach a target NRR or pass a team;
+  explainer with worked example, FAQ entry in FAQPage JSON-LD; team picker
+  pre-fills IPL 2026 league totals (now in the season data)
+- **Hypothesis:** answering the question competitors don't ("what do we
+  need?") earns better engagement and ranking once the page is indexed,
+  and peaks during IPL 2027
+- **Result:** TBD — review 2027-01-04 (indexing), then mid-IPL 2027
+- **Learning:** TBD

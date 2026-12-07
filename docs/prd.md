@@ -56,7 +56,7 @@ Notes:
   Chandigarh); Final RCB by 5 wickets (31 May, Ahmedabad). From the
   ESPNcricinfo IPL 2026 match pages; provenance in `playoffs._source`.
 
-### v4 — Reverse NRR 🟡
+### v4 — Reverse NRR ✅
 
 Answer the question fans actually ask mid-tournament: "what do we need to
 reach NRR X / overtake team Y?" — as a mode on `/ipl/nrr/`. Added
@@ -72,9 +72,9 @@ India: "nrr calculator" 6,600/mo KD 29, "cricket nrr calculator" 880 KD 21.
 | # | Status | Feature |
 |---|---|---|
 | v4.A | ✅ | Kickoff / decisions lock (2026-12-07) — decisions below |
-| v4.B | ⬜ | Pure reverse-NRR helpers in `src/utils/nrr.js` (target NRR → minimum winning margin batting first; latest ball to finish a chase); add Vitest as the project's test runner, with unit tests for both helpers and every edge case below |
-| v4.C | ⬜ | Reverse NRR as the 4th tab on `/ipl/nrr/` (manual entry), both answers shown together, assumptions shown on the page, worked example in the page's H2 explainer sections, FAQ entry + FAQPage JSON-LD from the same array |
-| v4.D | ⬜ | Per-team tournament totals in the season data (`runsFor`, `oversFor`, `runsAgainst`, `oversAgainst`), every value sourced and cited, behind the existing `verified` gate; team picker on the Reverse NRR tab pre-fills the user's totals and team Y's NRR when the file has verified totals |
+| v4.B | ✅ | Pure reverse-NRR helpers in `src/utils/nrr.js` (target NRR → minimum winning margin batting first; latest ball to finish a chase); add Vitest as the project's test runner, with unit tests for both helpers and every edge case below |
+| v4.C | ✅ | Reverse NRR as the 4th tab on `/ipl/nrr/` (manual entry), both answers shown together, assumptions shown on the page, worked example in the page's H2 explainer sections, FAQ entry + FAQPage JSON-LD from the same array |
+| v4.D | ✅ | Per-team tournament totals in the season data (`runsFor`, `oversFor`, `runsAgainst`, `oversAgainst`), every value sourced and cited, behind the existing `verified` gate; team picker on the Reverse NRR tab pre-fills the user's totals and team Y's NRR when the file has verified totals |
 
 v4.A decisions (locked 2026-12-07):
 - **Placement** — 4th tab on `/ipl/nrr/` (alongside NRR / Run Rate /
@@ -166,6 +166,14 @@ section is cleared.
       series 1510719. Highest-risk items: `qualifier1.margin` ("92 runs") and
       the New Chandigarh venue naming (ESPNcricinfo "New Chandigarh" vs
       Wikipedia "Maharaja Yadavindra Singh Stadium" vs "Mullanpur").
+- [ ] Per-team league totals (`runsFor` / `oversFor` / `runsAgainst` /
+      `oversAgainst`, added 2026-12-07 for v4.D). Single primary source:
+      CricketAddictor's table after match 70 (URL in `totalsSource`); second
+      source for RCB only. ESPNcricinfo, Cricbuzz and iplt20.com could not be
+      fetched. Internally consistent: every team's NRR recomputed from the
+      totals matches the stored NRR to 3 dp, and league runs and balls for
+      equal against (25,824 runs; 15,923 balls). A unit test enforces the
+      NRR match.
 - [ ] Champion / runner-up and the four match winners. Cross-checked across
       two sources; lowest risk of the three.
 
