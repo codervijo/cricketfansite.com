@@ -56,7 +56,39 @@ Notes:
   Chandigarh); Final RCB by 5 wickets (31 May, Ahmedabad). From the
   ESPNcricinfo IPL 2026 match pages; provenance in `playoffs._source`.
 
-### v4 — Past-season tables ⬜
+### v4 — Reverse NRR ⬜
+
+Answer the question fans actually ask mid-tournament: "what do we need to
+reach NRR X / overtake team Y?" — as a mode on `/ipl/nrr/`. Added
+2026-12-07, slotted ahead of past-season tables so it ships before the
+IPL 2027 season.
+
+Why: the Google India top 10 for "nrr calculator" (treg SERP,
+2026-12-07) is all small/mid sites (omnicalculator, cricbid, cricheroes,
+cricketcals, dplcric, …), every one a forward-only calculator: enter
+totals, get NRR. None was seen answering the reverse question. Serpstat
+India: "nrr calculator" 6,600/mo KD 29, "cricket nrr calculator" 880 KD 21.
+
+| # | Status | Feature |
+|---|---|---|
+| v4.A | ⬜ | Kickoff / decisions lock — see the decisions list below |
+| v4.B | ⬜ | Pure reverse-NRR helpers in `src/utils/nrr.js` (target NRR → required winning margin batting first, and overs to chase in when chasing), with unit tests |
+| v4.C | ⬜ | Reverse NRR mode on `/ipl/nrr/` (alongside NRR / Run Rate / Required Run Rate), worked example, FAQ entry + FAQPage JSON-LD from the same array |
+
+v4.A decisions:
+- Inputs — tournament totals (runs/overs for and against) plus the next
+  match's scheduled overs and an assumed first-innings score; target as an
+  NRR value or "pass team Y" (Y's NRR entered, or read from the season
+  data while live)
+- Outputs — batting first: minimum winning margin in runs; chasing: the
+  latest over/ball to finish the chase; "not reachable" handling
+- All-out rule (innings counts the full over quota) and base-six overs
+  notation, consistent with the existing NRR mode
+- Same URL vs its own page — tab on `/ipl/nrr/` (consolidates the
+  ranking target) or a separate `/ipl/nrr/reverse/` page
+- Competition-agnostic copy (T20, ODI, any league), matching `/ipl/nrr/`
+
+### v5 — Past-season tables ⬜
 
 One page per completed IPL season (2008–2025) with its final points table,
 playoff results and champion. Added 2026-12-07.
@@ -71,12 +103,12 @@ pages, these pages never go stale.
 
 | # | Status | Feature |
 |---|---|---|
-| v4.A | ⬜ | Kickoff / decisions lock — see the decisions list below |
-| v4.B | ⬜ | Per-season data files `src/data/ipl/season-<year>.json`, every section sourced and cited, rendered only when `verified` |
-| v4.C | ⬜ | Season page component reusing `PointsTable` and playoff results; `routes.mjs` generates one route per verified season file so sitemap and prerender pick them up |
-| v4.D | ⬜ | Seasons hub page + internal links from `/ipl` and `/ipl/table`; per-season `<title>`, meta description, single `<h1>` |
+| v5.A | ⬜ | Kickoff / decisions lock — see the decisions list below |
+| v5.B | ⬜ | Per-season data files `src/data/ipl/season-<year>.json`, every section sourced and cited, rendered only when `verified` |
+| v5.C | ⬜ | Season page component reusing `PointsTable` and playoff results; `routes.mjs` generates one route per verified season file so sitemap and prerender pick them up |
+| v5.D | ⬜ | Seasons hub page + internal links from `/ipl` and `/ipl/table`; per-season `<title>`, meta description, single `<h1>` |
 
-v4.A decisions:
+v5.A decisions:
 - URL shape — e.g. `/ipl/2016/table` vs `/ipl/table/2016` vs
   `/ipl/points-table-2016`; must not collide with `/ipl/table` (current
   season) or `/ipl/qualify/:team`
